@@ -1,0 +1,30 @@
+spring:
+    application:
+        name: configserver
+    profiles:
+        active: native #navtive bc we are using local file system
+    rabbitmq:
+        host: localhost
+        port: 5672
+        username: guest
+        password: guest
+    cloud:
+        config:
+            server:
+                native:
+                    #Earlier we were making use of classpath based location, which is fine. It works, but it bundles our configuration files with our application at startup and they aren't reread at runtime. So to update the configuration Dynamically, you need to point to an external file location. And here is how we have done even though the folder is within the project, but we are pointing it as a external file location.
+                    #search-locations: classpath:/config
+                    search-locations: file:///C:\Users\SamarjitMahi\Downloads\microservice app\configserver\src\main\resources\config
+
+
+
+server:
+    port: 8888
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: "*"
+
+#Now we have our application pointing to you know uh to RabbitMQ. And it is exposing this endpoint from the actuator.
