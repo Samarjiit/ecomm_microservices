@@ -3,6 +3,9 @@ spring:
     name: order-service
   config:
     import: optional:configserver:http://localhost:8888
+
+
+
 #  datasource:
 #    url: jdbc:postgresql://localhost:5432/order?currentSchema=public
 #    username: embarkx

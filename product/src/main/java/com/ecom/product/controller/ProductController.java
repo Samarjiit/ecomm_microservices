@@ -27,6 +27,12 @@ public class ProductController {
     public ResponseEntity<List<ProductResponse>> getProducts(){
         return ResponseEntity.ok(productService.getAllProducts());
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductResponse> getProductById(@PathVariable String id){
+        return productService.getProductsById(id).map(ResponseEntity::ok)
+                .orElseGet(()->ResponseEntity.notFound().build());
+    }
     @PutMapping("/{id}")
     public ResponseEntity<ProductResponse>updateProduct(@PathVariable Long id,@RequestBody ProductRequest productRequest){
         return productService.updateProduct(id,productRequest)

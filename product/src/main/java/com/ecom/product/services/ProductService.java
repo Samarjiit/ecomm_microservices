@@ -77,4 +77,9 @@ public class ProductService {
                 .map(this::mapToProductResponse)
                 .collect(Collectors.toList());
     }
+
+    public Optional<ProductResponse> getProductsById(String id) {
+        return productRepository.findByIdAndActiveTrue(Long.valueOf(id)).map(this::mapToProductResponse);
+
+    }
 }

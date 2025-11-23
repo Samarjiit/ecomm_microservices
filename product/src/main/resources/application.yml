@@ -3,6 +3,10 @@ spring:
     name: product-service
   config:
     import: optional:configserver:http://localhost:8888
+
+
+
+
 #  datasource:
 #    url: jdbc:postgresql://localhost:5432/product?currentSchema=public
 #    username: embarkx
