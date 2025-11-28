@@ -34,13 +34,16 @@ spring:
 #      ddl-auto: create
 
 server:
-  port: 8082
+  port: 8085
 
 management:
   endpoints:
     web:
       exposure:
         include: "*"
+  tracing:
+    sampling:
+      probability: 1.0
 
 eureka:
   client:
@@ -48,3 +51,11 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
     register-with-eureka: true
     fetch-registry: true
+
+logging:
+    file:
+      name: logs/${spring.application.name}.log
+    logback:
+      rollingpolicy:
+        max-file-size: 5MB
+        max-history: 3
